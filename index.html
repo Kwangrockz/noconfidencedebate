@@ -40,7 +40,7 @@
         <div>
           <div class="flex items-center gap-2 text-xs font-medium text-sky-300 uppercase tracking-wider">
             <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>Censure Debate Monitor 2569 • อัปเดตล่าสุด 7 ธ.ค. 2569 (15:36 น.)</span>
+            <span>Censure Debate Monitor 2569 • อัปเดตล่าสุด 7 ธ.ค. 2569 (15:48 น.)</span>
           </div>
           <h1 class="text-xl sm:text-2xl font-bold tracking-tight mt-0.5">
             ศูนย์ติดตามการอภิปรายไม่ไว้วางใจ ปี 2569
@@ -74,6 +74,10 @@
         <button type="button" data-view="minister-issues" class="nav-btn tab-inactive px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition">
           <i data-lucide="user-cog" class="w-4 h-4"></i>
           <span>เจาะลึกราย รมต. (18 คน)</span>
+        </button>
+        <button type="button" data-view="opposition-speakers" class="nav-btn tab-inactive px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition">
+          <i data-lucide="mic" class="w-4 h-4"></i>
+          <span>ผู้อภิปรายฝ่ายค้าน</span>
         </button>
         <button type="button" data-view="sentiment" class="nav-btn tab-inactive px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition">
           <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
@@ -530,6 +534,57 @@
         </div>
       </div>
     </section>
+
+    <!-- VIEW 6: OPPOSITION SPEAKERS -->
+    <section id="view-opposition-speakers" class="view-section hidden space-y-5">
+      <div class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900">ทำเนียบผู้อภิปรายฝ่ายค้าน & สรุปประเด็นรายบุคคล</h2>
+            <p class="text-xs text-slate-500">ติดตามว่า ส.ส. ฝ่ายค้านคนใด อภิปรายรัฐมนตรีคนใด และเปิดประเด็นสำคัญเรื่องอะไรบ้าง (วันที่ 7 ธ.ค. 2569)</p>
+          </div>
+          <span id="opp-count-badge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-700">แสดง 0 คน</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="rounded-lg border border-slate-200 bg-slate-50/70 p-3">
+            <div class="text-[11px] font-medium text-slate-500">ผู้อภิปรายที่บันทึกแล้ว</div>
+            <div id="opp-kpi-total" class="text-xl font-bold text-slate-900 mt-0.5">0 คน</div>
+          </div>
+          <div class="rounded-lg border border-orange-200 bg-orange-50/60 p-3">
+            <div class="text-[11px] font-medium text-orange-800">อภิปรายแล้ว / กำลังอภิปราย</div>
+            <div id="opp-kpi-spoken" class="text-xl font-bold text-orange-700 mt-0.5">0 คน</div>
+          </div>
+          <div class="rounded-lg border border-sky-200 bg-sky-50/60 p-3">
+            <div class="text-[11px] font-medium text-sky-800">พรรคฝ่ายค้านที่ขึ้นเวที</div>
+            <div id="opp-kpi-parties" class="text-xl font-bold text-sky-700 mt-0.5">0 พรรค</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+            <input id="opp-search" type="text" placeholder="ค้นหาชื่อ ส.ส., รัฐมนตรีเป้าหมาย, ประเด็น..." class="w-full pl-9 pr-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+          <select id="opp-party-filter" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <option value="all">พรรค: ทั้งหมด</option>
+            <option value="พรรคประชาชน">พรรคประชาชน</option>
+            <option value="พรรคประชาธิปัตย์">พรรคประชาธิปัตย์</option>
+            <option value="พรรคไทยภักดี">พรรคไทยภักดี</option>
+            <option value="พรรคเสรีรวมไทย">พรรคเสรีรวมไทย</option>
+            <option value="พรรคไทรวมพลัง">พรรคไทรวมพลัง</option>
+          </select>
+          <select id="opp-status-filter" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <option value="all">สถานะ: ทั้งหมด</option>
+            <option value="อภิปรายแล้ว">อภิปรายแล้ว</option>
+            <option value="กำลังอภิปราย / ช่วงบ่าย">กำลังอภิปราย / ช่วงบ่าย</option>
+            <option value="อยู่ในคิวอภิปราย">อยู่ในคิวอภิปราย</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="opposition-speakers-list" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+    </section>
   </main>
 
   <!-- Modal: Add / Edit Issue -->
@@ -938,6 +993,25 @@
     };
 
     const INITIAL_ISSUES = [
+      {
+        id: 't3-23',
+        topic: 't3',
+        month: 'ธ.ค. 2569',
+        dateLabel: '7 ธ.ค. 2569 (15:47 น.)',
+        title: '"กังฟู วสวรรธน์" จี้ถาม 4 ข้อ รมว.กห. ปมรั้วชายแดน 8 กม. (เงินบริจาค 109.5 ล.) – เยียวยาชายแดนศรีสะเกษ – เบี้ยเลี้ยงทหาร – สแกมเมอร์',
+        accuser: 'นายวสวรรธน์ พวงพรศรี (สส.บัญชีรายชื่อ / หัวหน้าพรรคไทรวมพลัง)',
+        evidence: 'คำอภิปรายในสภาฯ และคลิปเสียงทหารชั้นผู้น้อย (Thai PBS / TPchannel / ททบ.5 7 ธ.ค. 69)',
+        allegation: 'นายวสวรรธน์อภิปรายตั้งคำถาม 4 ประเด็นต่อ พล.ท.อดุลย์ บุญธรรมเจริญ รมว.กลาโหม: 1) รั้วชายแดนไทย–กัมพูชาสร้างได้เพียง ~8 กม. จากเงินบริจาค 109.5 ล้านบาท ยังไม่เห็นงบแผ่นดินชัดเจน (หากสร้างตลอดแนว ~1,000 กม. ต้องใช้งบกว่า 7,000 ล้านบาท) 2) เงินเยียวยาประชาชนที่อพยพและปั๊มน้ำมัน จ.ศรีสะเกษ ที่ถูกระเบิด BM21 ยังไม่ได้รับเงินจากรัฐ รวมถึงเปิดคลิปเสียงทหารชั้นผู้น้อยที่พิการและปมเบี้ยเลี้ยง 3) ส่วย ทุนเทา และสแกมเมอร์ชายแดนศรีสะเกษ 4) การโหนกระแสรักชาติหวังผลเลือกตั้ง และขอคำชี้แจงปฏิบัติการทางทหารบริเวณช่องสะงำ',
+        allegationSourceName: 'Thai PBS / TPchannel (7 ธ.ค. 69)',
+        allegationSourceUrl: 'https://www.thaipbs.or.th/news/content/573847',
+        responseStatus: 'รอชี้แจง',
+        factStatus: 'รอคำชี้แจงจาก รมว.กลาโหม และฝ่ายความมั่นคง',
+        response: 'พล.ท.อดุลย์ บุญธรรมเจริญ รมว.กลาโหม และคณะรัฐมนตรียังอยู่ระหว่างรอรอบชี้แจงข้อกล่าวหาทั้ง 4 ประเด็นตามกรอบเวลา 17 ชั่วโมงของรัฐบาล',
+        coverage: 'บันทึกคำอภิปรายของพรรคไทรวมพลัง (นายวสวรรธน์ พวงพรศรี) ในประเด็นความมั่นคงชายแดนไทย–กัมพูชา เยียวยาผู้ได้รับผลกระทบ และสแกมเมอร์',
+        nextCheck: 'ติดตามคำชี้แจงของ รมว.กลาโหม ต่อตัวเลขงบสร้างรั้วชายแดน หลักเกณฑ์เยียวยาผู้ประกอบการใน จ.ศรีสะเกษ และกรณีช่องสะงำ',
+        responseSourceName: 'TPchannel / ช่อง One31 (7 ธ.ค. 69)',
+        responseSourceUrl: 'https://www.tpchannel.org/news/36793'
+      },
       {
         id: 'ov-44',
         topic: 'overview',
@@ -3507,6 +3581,7 @@
         document.getElementById('mi-topic-filter').value = 'all';
         document.getElementById('mi-senate-filter').value = 'all';
         renderMinisterIssues();
+      renderOppositionSpeakers();
         switchView('minister-issues');
         const matched = MINISTERS.find(m => String(m.no) === String(ministerParam) || m.name === ministerParam);
         if (matched) {
@@ -3984,6 +4059,230 @@
       `).join('');
     }
 
+    const OPPOSITION_SPEAKERS = [
+      {
+        id: 'opp-1',
+        name: 'นายณัฐพงษ์ เรืองปัญญาวุฒิ',
+        role: 'สส.บัญชีรายชื่อ / หัวหน้าพรรค / ผู้นำฝ่ายค้าน',
+        party: 'พรรคประชาชน',
+        dateTime: '7 ธ.ค. 2569 (08:15 – ~10:15 น.)',
+        status: 'อภิปรายแล้ว',
+        targets: ['นายอนุทิน ชาญวีรกูล (นายกรัฐมนตรี & รมว.มท.)', 'รัฐมนตรีทั้ง 18 คน'],
+        summaryPoints: [
+          'แถลงเปิดญัตติอภิปรายไม่ไว้วางใจภายใต้ธีม "ระบอบสีน้ำเงิน / ระบอบ น.หนู: กินรวบ-ปล้นเรียบ-ปรนเปรอผู้มีพระคุณ"',
+          'กล่าวหาการรวมศูนย์อำนาจผ่านการโกงเลือก สว. โกงสอบท้องถิ่น และแทรกแซงการแต่งตั้งโยกย้ายข้าราชการระดับ C10–C11',
+          'ชี้ปัญหาปล่อยปละละเลยกระบวนการทุนสีเทาและการใช้งบประมาณเอื้อประโยชน์เครือข่ายพวกพ้อง'
+        ],
+        reaction: 'สส.ภูมิใจไทยประท้วงต่อเนื่องเกือบ 2 ชั่วโมง ประธานสภาฯ วินิจฉัยห้ามใช้คำว่า "ระบอบสีน้ำเงิน" ด้านโฆษกรัฐบาลโต้กลับจี้ให้ระบุชัดว่า "ใครคือผู้มีพระคุณ"',
+        sources: [
+          { name: 'Thai PBS', url: 'https://www.thaipbs.or.th/news/content/573843' },
+          { name: 'The Momentum', url: 'https://themomentum.co/report-no-blue-regime/' }
+        ]
+      },
+      {
+        id: 'opp-2',
+        name: 'นายชวน หลีกภัย',
+        role: 'สส.บัญชีรายชื่อ / อดีตนายกรัฐมนตรี',
+        party: 'พรรคประชาธิปัตย์',
+        dateTime: '7 ธ.ค. 2569 (ช่วงสาย–เที่ยง ~11:00–13:00 น.)',
+        status: 'อภิปรายแล้ว',
+        targets: ['นายอนุทิน ชาญวีรกูล (นายกรัฐมนตรี)', 'ฝ่ายความมั่นคง / รัฐบาล'],
+        summaryPoints: [
+          'ซักฟอกนโยบายแก้ไขปัญหาจังหวัดชายแดนภาคใต้ล้มเหลว ชี้ตลอด 8 เดือนมีประชาชนและเจ้าหน้าที่เสียชีวิต 54 ราย (เฉลี่ยเดือนละ 8.5 คน)',
+          'เตือนเหตุความรุนแรงลามจากฝั่งตะวันออกข้ามมาฝั่งอันดามันครั้งแรก (เหตุระเบิดเสาไฟฟ้า อ.ทุ่งหว้า จ.สตูล พ.ย. 69)',
+          'ติงกระทู้ถาม 5 เดือนไร้คำตอบ และวิจารณ์ "วงจรอุบาทว์ 3 ระดับ" (ซื้อเสียง-โยกย้ายข้าราชการ-แทรกแซงองค์กรอิสระ)'
+        ],
+        reaction: 'เป็นช่วงอภิปรายที่แทบไม่มีการประท้วงในห้องประชุม นายกฯ และฝ่ายความมั่นคงอยู่ระหว่างรอรอบชี้แจงตามกรอบ 17 ชม.',
+        sources: [
+          { name: 'Thai PBS', url: 'https://www.thaipbs.or.th/news/content/573852' },
+          { name: 'The Better News', url: 'https://www.thebetter.co.th/news/politics/49589' }
+        ]
+      },
+      {
+        id: 'opp-3',
+        name: 'นพ.วรงค์ เดชกิจวิกรม',
+        role: 'หัวหน้าพรรคไทยภักดี',
+        party: 'พรรคไทยภักดี',
+        dateTime: '7 ธ.ค. 2569 (ช่วงสาย ~11:26 น.)',
+        status: 'อภิปรายแล้ว',
+        targets: ['นายไชยชนก ชิดชอบ (รมว.ดิจิทัลเพื่อเศรษฐกิจและสังคม)'],
+        summaryPoints: [
+          'ชำแหละโครงการ TH-AI Passport มูลค่า 1,621 ล้านบาท ชี้ TOR ข้อ 5.2 ล็อกสเปกเอื้อประโยชน์ร้านสะดวกซื้อรายใหญ่',
+          'ระบุเงื่อนไขกำหนดจุดให้บริการไม่น้อยกว่า 1,500 สาขา และติดตั้งหน้าจอไม่น้อยกว่า 6,000 จอทั่วประเทศ',
+          'ย้อนไทม์ไลน์ว่าเคยเตือนในสภาฯ มาแล้ว 2 ครั้ง (25 มิ.ย. และ 1 ก.ค. 69) แต่โครงการยังเดินหน้า'
+        ],
+        reaction: 'น.ส.แนน บุณย์ธิดา สมชัย (รมช.ดีอี / โฆษก ภท.) แถลงโต้ว่าข้อมูล TOR ดังกล่าวเป็นเอกสารเก่าที่หน่วยงานเคยชี้แจงไปแล้ว',
+        sources: [
+          { name: 'LINE TODAY', url: 'https://today.line.me/th/v3/article/WBOJZgJ' },
+          { name: 'INN News', url: 'https://today.line.me/th/v3/article/nXz9YGg' }
+        ]
+      },
+      {
+        id: 'opp-4',
+        name: 'พล.ต.อ.เสรีพิศุทธ์ เตมียเวส',
+        role: 'สส.บัญชีรายชื่อ / หัวหน้าพรรคเสรีรวมไทย',
+        party: 'พรรคเสรีรวมไทย',
+        dateTime: '7 ธ.ค. 2569 (ช่วงสาย–บ่าย ~11:00–14:17 น.)',
+        status: 'อภิปรายแล้ว',
+        targets: ['นายอนุทิน ชาญวีรกูล (นายกรัฐมนตรี)', 'นายไชยชนก ชิดชอบ (รมว.ดิจิทัลฯ)'],
+        summaryPoints: [
+          'เปิด 4 ปมเขากระโดง: ย้ายทะเบียนบ้านมาเลขที่ 30/2 ม.4 จ.บุรีรัมย์, ไม่เพิกถอนเอกสารสิทธิ์ 5,083 ไร่ที่ รฟท., หุ้น บจ.บุรีรัมย์ยูไนเต็ด และงบเอื้อสนามแข่งรถ',
+          'ซักฟอกนายกฯ ปมขับเครื่องบินรับ "มาร์ค มาร์เกซ" นักแข่ง MotoGP จาก กทม. ไปบุรีรัมย์ เทียบงบ MotoGP กับลิขสิทธิ์ฟุตบอลโลก เงินกู้ 4 แสนล้านบาท และน้ำท่วมหาดใหญ่',
+          'อภิปรายนายไชยชนก 3 ปม: ที่ดิน 4 แปลงเกี่ยวพันช้างอารีนา, ถือหุ้น/บริหารบริษัทขณะเป็น สส. และสาขาพรรค ภท. บนที่ดิน รฟท.'
+        ],
+        reaction: 'ปะทะคารมเดือดในสภาฯ กับ สส.วิทวัส และ สส.ยศวัฒน์ มาไพศาลสิน (ภท.) ที่ประท้วงยกภารกิจนายกฯ บินรับอวัยวะ (หัวใจ) ช่วยผู้ป่วย รวมถึงประท้วงปมพาดพิงครอบครัว',
+        sources: [
+          { name: 'ไทยรัฐ', url: 'https://www.thairath.co.th/news/politic/2976798' },
+          { name: 'THE STANDARD', url: 'https://thestandard.co/seripisut-censures-anutin-chaichanok-khao-kradong/' }
+        ]
+      },
+      {
+        id: 'opp-7',
+        name: 'นายวสวรรธน์ พวงพรศรี (สส.กังฟู)',
+        role: 'สส.บัญชีรายชื่อ / หัวหน้าพรรคไทรวมพลัง',
+        party: 'พรรคไทรวมพลัง',
+        dateTime: '7 ธ.ค. 2569 (ช่วงเที่ยง–บ่าย)',
+        status: 'อภิปรายแล้ว',
+        targets: ['พล.ท.อดุลย์ บุญธรรมเจริญ (รมว.กลาโหม)', 'รัฐบาล (ความมั่นคงชายแดน)'],
+        summaryPoints: [
+          'ทวงถามความคืบหน้าโครงการรั้วชายแดนไทย–กัมพูชา ชี้สร้างได้เพียง ~8 กม. จากเงินบริจาค 109.5 ล้านบาท ยังไม่เห็นงบแผ่นดินชัดเจน (หากสร้างตลอดแนว ~1,000 กม. ต้องใช้งบกว่า 7,000 ล้านบาท)',
+          'จี้ปมเงินเยียวยาผู้ประสบภัยสู้รบ (เช่น ปั๊ม ปตท.บ้านผือ จ.ศรีสะเกษ ถูกระเบิด BM21 ยังไม่ได้เงินเยียวยาจากรัฐ) พร้อมเปิดคลิปเสียงทหารชั้นผู้น้อยที่พิการและปมเบี้ยเลี้ยงทหาร',
+          'เปิดข้อมูลส่วย ทุนเทา และเครือข่ายสแกมเมอร์ชายแดน จ.ศรีสะเกษ จี้ตรวจสอบผู้มีอิทธิพลและการคัดกรองบุคคลเข้าออก',
+          'ซัดการฉวยโอกาสใช้กระแสรักชาติหวังผลเลือกตั้ง และขอให้ รมว.กลาโหม ชี้แจงปฏิบัติการทางทหารบริเวณช่องสะงำ จ.ศรีสะเกษ'
+        ],
+        reaction: 'พล.ท.อดุลย์ บุญธรรมเจริญ รมว.กลาโหม และฝ่ายรัฐบาลยังอยู่ระหว่างรอรอบชี้แจงทั้ง 4 ประเด็นตามกรอบเวลา 17 ชั่วโมง',
+        sources: [
+          { name: 'Thai PBS', url: 'https://www.thaipbs.or.th/news/content/573847' },
+          { name: 'TPchannel', url: 'https://www.tpchannel.org/news/36793' },
+          { name: 'ททบ.5', url: 'https://thaitv5hd.com/content/204939/%E0%B8%81%E0%B8%B1%E0%B8%87%E0%B8%9F%E0%B8%B9-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%E0%B8%82%E0%B9%89%E0%B8%AD%E0%B8%A1%E0%B8%B9%E0%B8%A5%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%A1%E0%B9%80%E0%B8%A1%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%8A%E0%B8%B2%E0%B8%A2%E0%B9%81%E0%B8%94%E0%B8%99%E0%B8%A8%E0%B8%A3%E0%B8%B5%E0%B8%AA%E0%B8%B0%E0%B9%80%E0%B8%81%E0%B8%A9-%E0%B8%88%E0%B8%B5%E0%B9%89%E0%B8%A3%E0%B8%B1%E0%B8%90%E0%B8%9A%E0%B8%B2%E0%B8%A5%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%88%E0%B8%AA%E0%B8%AD%E0%B8%9A' }
+        ]
+      },
+      {
+        id: 'opp-5',
+        name: 'นายพริษฐ์ วัชรสินธุ',
+        role: 'สส.บัญชีรายชื่อ / ประธานวิปฝ่ายค้าน',
+        party: 'พรรคประชาชน',
+        dateTime: '7 ธ.ค. 2569 (เริ่ม 13:25 น. | คิว 2 ชม.)',
+        status: 'กำลังอภิปราย / ช่วงบ่าย',
+        targets: ['นายอนุทิน ชาญวีรกูล (นายกรัฐมนตรี)', 'นายภราดร ปริศนานันทกุล (รมต.สำนักนายกฯ)', 'นายทรงศักดิ์ ทองศรี (รองนายกฯ) และรวม 11 รมต.'],
+        summaryPoints: [
+          'เปิดโปงขบวนการโกงเลือก สว. (ฮั้ว สว.) และแทรกแซงกลไกตรวจสอบ ชี้เป็น "อาชญากรรมทางประชาธิปไตย" ที่ใช้การโกง สว. เป็นบันไดสู่อำนาจแทนรัฐประหาร',
+          'อภิปรายชี้ว่านายภราดร ปริศนานันทกุล เป็น "หัวหน้าขบวนการฮั้ว สว." (สอดคล้องข้อกล่าวหาในญัตติ รมต.ลำดับที่ 14)',
+          'อภิปรายพาดพิงนายทรงศักดิ์ ทองศรี รองนายกฯ ในประเด็นเครือข่ายและการแทรกแซงกระบวนการตรวจสอบ'
+        ],
+        reaction: 'นายศุภชัย ใจสมุทร (ภท.) ลุกประท้วงหลายรอบอ้าง กกต. ไม่ฟ้องนายกฯ และนายสยาม เพ็งทอง (ลูกเขยนายทรงศักดิ์) ลุกประท้วงระหว่างพาดพิงนายทรงศักดิ์ จน น.ส.รักชนก โพสต์เปิดประวัติ',
+        sources: [
+          { name: 'The Better News', url: 'https://www.thebetter.co.th/news/politics/49589' },
+          { name: 'Thai PBS', url: 'https://www.thaipbs.or.th/news/content/573833' }
+        ]
+      },
+      {
+        id: 'opp-6',
+        name: 'น.ส.พนิดา มงคลสวัสดิ์',
+        role: 'สส.สมุทรปราการ',
+        party: 'พรรคประชาชน',
+        dateTime: '7 ธ.ค. 2569 (คิวถัดจากนายพริษฐ์ | 1.25 ชม.)',
+        status: 'อยู่ในคิวอภิปราย',
+        targets: ['รออัปเดตรัฐมนตรีเป้าหมายเมื่อขึ้นอภิปราย'],
+        summaryPoints: [
+          'อยู่ในคิวอภิปรายต่อเนื่องจากนายพริษฐ์ วัชรสินธุ ตามข้อมูลที่ น.ส.รักชนก ศรีนอก เผยแพร่ช่วงเที่ยง (จัดสรรเวลา 1 ชั่วโมง 25 นาที)'
+        ],
+        reaction: 'รอติดตามการอภิปรายสดและประเด็นที่เปิดเผยในห้องประชุมสภาฯ',
+        sources: [
+          { name: 'ฐานเศรษฐกิจ', url: 'https://www.thansettakij.com/politics/675405' }
+        ]
+      }
+    ];
+
+    function partyBadgeClass(party) {
+      if (party === 'พรรคประชาชน') return 'bg-orange-50 text-orange-700 border-orange-200';
+      if (party === 'พรรคประชาธิปัตย์') return 'bg-sky-50 text-sky-700 border-sky-200';
+      if (party === 'พรรคไทยภักดี') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      if (party === 'พรรคไทรวมพลัง') return 'bg-indigo-50 text-indigo-700 border-indigo-200';
+      return 'bg-rose-50 text-rose-700 border-rose-200';
+    }
+
+    function oppStatusBadgeClass(status) {
+      if (status === 'อภิปรายแล้ว') return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      if (status.includes('กำลัง')) return 'bg-amber-50 text-amber-800 border-amber-200';
+      return 'bg-slate-100 text-slate-700 border-slate-200';
+    }
+
+    function renderOppositionSpeakers() {
+      const container = document.getElementById('opposition-speakers-list');
+      if (!container) return;
+      const q = (document.getElementById('opp-search')?.value || '').trim().toLowerCase();
+      const partyFilter = document.getElementById('opp-party-filter')?.value || 'all';
+      const statusFilter = document.getElementById('opp-status-filter')?.value || 'all';
+
+      const filtered = OPPOSITION_SPEAKERS.filter(sp => {
+        if (partyFilter !== 'all' && sp.party !== partyFilter) return false;
+        if (statusFilter !== 'all' && sp.status !== statusFilter) return false;
+        if (q) {
+          const hay = [sp.name, sp.role, sp.party, sp.targets.join(' '), sp.summaryPoints.join(' '), sp.reaction].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('opp-count-badge').textContent = `แสดง ${filtered.length} คน`;
+      document.getElementById('opp-kpi-total').textContent = `${OPPOSITION_SPEAKERS.length} คน`;
+      document.getElementById('opp-kpi-spoken').textContent = `${OPPOSITION_SPEAKERS.filter(s => s.status !== 'อยู่ในคิวอภิปราย').length} คน`;
+      document.getElementById('opp-kpi-parties').textContent = `${new Set(OPPOSITION_SPEAKERS.map(s => s.party)).size} พรรค`;
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-8 text-center text-sm text-slate-500">ไม่พบผู้อภิปรายที่ตรงกับเงื่อนไขการค้นหา</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(sp => `
+        <article class="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col justify-between space-y-3">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">${sp.name}</h3>
+                <p class="text-xs text-slate-500">${sp.role}</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-medium border ${partyBadgeClass(sp.party)}">${sp.party}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-medium border ${oppStatusBadgeClass(sp.status)}">${sp.status}</span>
+              </div>
+            </div>
+
+            <div class="text-xs text-slate-500 flex items-center gap-1.5">
+              <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i>
+              <span>${sp.dateTime}</span>
+            </div>
+
+            <div class="rounded-lg bg-slate-50 border border-slate-200 p-2.5">
+              <div class="text-[11px] font-semibold text-slate-600 mb-1">อภิปรายใคร (เป้าหมาย):</div>
+              <div class="flex flex-wrap gap-1.5">
+                ${sp.targets.map(t => `<span class="inline-flex items-center px-2 py-0.5 rounded bg-white border border-slate-200 text-xs font-medium text-slate-800">${t}</span>`).join('')}
+              </div>
+            </div>
+
+            <div>
+              <div class="text-[11px] font-semibold text-slate-600 mb-1">สรุปประเด็นโดยย่อ:</div>
+              <ul class="list-disc list-inside space-y-1 text-xs text-slate-700 leading-relaxed">
+                ${sp.summaryPoints.map(pt => `<li>${pt}</li>`).join('')}
+              </ul>
+            </div>
+
+            <div class="rounded-lg bg-amber-50/50 border border-amber-200/80 p-2.5 text-xs text-slate-700 leading-relaxed">
+              <span class="font-semibold text-amber-900">ปฏิกิริยา / สถานะคำชี้แจง:</span> ${sp.reaction}
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs">
+            <span class="text-slate-400">แหล่งอ้างอิง:</span>
+            ${sp.sources.map(src => `<a href="${src.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sky-700 hover:underline font-medium">${src.name} <i data-lucide="external-link" class="w-3 h-3"></i></a>`).join('')}
+          </div>
+        </article>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
     // Event Listeners
     document.addEventListener('DOMContentLoaded', () => {
       issues = loadIssues();
@@ -4010,6 +4309,9 @@
       document.getElementById('mi-search').addEventListener('input', renderMinisterIssues);
       document.getElementById('mi-topic-filter').addEventListener('change', renderMinisterIssues);
       document.getElementById('mi-senate-filter').addEventListener('change', renderMinisterIssues);
+      document.getElementById('opp-search').addEventListener('input', renderOppositionSpeakers);
+      document.getElementById('opp-party-filter').addEventListener('change', renderOppositionSpeakers);
+      document.getElementById('opp-status-filter').addEventListener('change', renderOppositionSpeakers);
 
       // Add / Edit Modal
       const modalAdd = document.getElementById('modal-add');
