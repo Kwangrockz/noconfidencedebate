@@ -40,7 +40,7 @@
         <div>
           <div class="flex items-center gap-2 text-xs font-medium text-sky-300 uppercase tracking-wider">
             <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span>Censure Debate Monitor 2569 • อัปเดตล่าสุด 8 ธ.ค. 2569 (12:25 น.)</span>
+            <span>Censure Debate Monitor 2569 • อัปเดตล่าสุด 8 ธ.ค. 2569 (15:05 น.)</span>
           </div>
           <h1 class="text-xl sm:text-2xl font-bold tracking-tight mt-0.5">
             ศูนย์ติดตามการอภิปรายไม่ไว้วางใจ ปี 2569
@@ -86,10 +86,6 @@
         <button type="button" data-view="ministers" class="nav-btn tab-inactive px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition">
           <i data-lucide="users" class="w-4 h-4"></i>
           <span>ทำเนียบ 18 รัฐมนตรี & ไทม์ไลน์</span>
-        </button>
-        <button type="button" data-view="yt-wordcloud" class="nav-btn tab-inactive px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium inline-flex items-center gap-1.5 transition">
-          <i data-lucide="cloud" class="w-4 h-4"></i>
-          <span>Word Cloud ความคิดเห็น (YouTube Live)</span>
         </button>
       </nav>
     </div>
@@ -301,6 +297,70 @@
       <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
         <h2 class="text-lg font-bold text-slate-900">Sentiment ของประชาชนและผลสำรวจความคิดเห็น (ต.ค. – พ.ย. 2569)</h2>
         <p class="text-xs text-slate-500 mt-1">รวบรวมข้อมูลจากผลสำรวจจริงล่าสุด ได้แก่ สวนดุสิตโพล (6 ธ.ค. 69 & พ.ย. 69), นิด้าโพล (6 ธ.ค. 69 & ต.ค. 69) และ IFD Poll (พ.ย. 69) พร้อมแหล่งอ้างอิง</p>
+      </div>
+
+      <!-- Auto-Synced YouTube_Summary from Google Sheets -->
+      <div id="yt-gsheet-card" class="bg-white rounded-xl border-2 border-emerald-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 inline-flex items-center gap-1">
+              <i data-lucide="youtube" class="w-3.5 h-3.5"></i>
+              <span>Google Sheet Auto-Sync</span>
+            </span>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">สรุปความคิดเห็นประชาชนจาก YouTube (แท็บ YouTube_Summary)</h3>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span id="yt-gsheet-status" class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">กำลังเชื่อมต่อ...</span>
+            <button type="button" id="btn-refresh-yt-sheet" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold inline-flex items-center gap-1 transition">
+              <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+              <span>รีเฟรช</span>
+            </button>
+            <a href="https://docs.google.com/spreadsheets/d/1xIejez1-nxzVIACQodoANOs9joNXus-tTXkH6D6BNHY/edit" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium inline-flex items-center gap-1 transition">
+              <i data-lucide="external-link" class="w-3 h-3"></i>
+              <span>เปิด Sheet</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="bg-slate-50 rounded-lg p-3 border border-slate-200">
+            <div class="text-slate-500">ข้อความที่ประมวลผลแล้ว</div>
+            <div id="yt-sum-total" class="text-xl font-bold text-slate-900 mt-0.5">—</div>
+          </div>
+          <div class="bg-emerald-50/70 rounded-lg p-3 border border-emerald-200">
+            <div class="text-emerald-800 font-semibold">สนับสนุนรัฐบาล (เชิงบวก)</div>
+            <div class="flex items-baseline gap-1.5 mt-0.5">
+              <span id="yt-sum-pos" class="text-xl font-bold text-emerald-700">—</span>
+              <span id="yt-sum-pos-pct" class="text-xs font-semibold text-emerald-600"></span>
+            </div>
+          </div>
+          <div class="bg-rose-50/70 rounded-lg p-3 border border-rose-200">
+            <div class="text-rose-800 font-semibold">วิจารณ์รัฐบาล (เชิงลบ)</div>
+            <div class="flex items-baseline gap-1.5 mt-0.5">
+              <span id="yt-sum-neg" class="text-xl font-bold text-rose-700">—</span>
+              <span id="yt-sum-neg-pct" class="text-xs font-semibold text-rose-600"></span>
+            </div>
+          </div>
+          <div class="bg-slate-50 rounded-lg p-3 border border-slate-200">
+            <div class="text-slate-700 font-semibold">เป็นกลาง / ไม่ชัดเจน</div>
+            <div class="flex items-baseline gap-1.5 mt-0.5">
+              <span id="yt-sum-neu" class="text-xl font-bold text-slate-700">—</span>
+              <span id="yt-sum-neu-pct" class="text-xs font-semibold text-slate-500"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden flex">
+            <div id="yt-sum-bar-pos" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+            <div id="yt-sum-bar-neu" class="bg-slate-300 h-full transition-all duration-300" style="width: 0%"></div>
+            <div id="yt-sum-bar-neg" class="bg-rose-500 h-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between text-[11px] text-slate-500 gap-2">
+            <span id="yt-sum-updated">อัปเดตจาก Colab: รอข้อมูล</span>
+            <span>หมายเหตุ: Google Sheet ต้องตั้งค่าแชร์เป็น "ทุกคนที่มีลิงก์อ่านได้ (Viewer)" เพื่อให้หน้าเว็บดึงแท็บ YouTube_Summary อัตโนมัติ</span>
+          </div>
+        </div>
       </div>
 
       <!-- Latest Suan Dusit Poll 6 Dec 2569 -->
@@ -588,157 +648,6 @@
       </div>
 
       <div id="opposition-speakers-list" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
-    </section>
-
-    <!-- VIEW 7: YOUTUBE LIVE WORD CLOUD (2 SIDES) -->
-    <section id="view-yt-wordcloud" class="view-section hidden space-y-6">
-      <!-- Header & 8 Channels grouped by Side -->
-      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-          <div>
-            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
-              <i data-lucide="cloud" class="w-5 h-5 text-indigo-600"></i>
-              <span>Word Cloud ความคิดเห็น YouTube Live (แบ่ง 2 ฝั่ง 8 ช่องสื่อ)</span>
-            </h2>
-            <p class="text-xs text-slate-500 mt-0.5">กวาดและวิเคราะห์ความถี่คำจาก Live Chat / คอมเมนต์ แยกกลุ่มช่องฝั่งรัฐบาล (NBT, TOP NEWS, ไทยโพสต์, แนวหน้าออนไลน์) และฝั่งฝ่ายค้าน (TPchannel, Thairath News, Nation Online, PPTV HD 36)</p>
-          </div>
-          <button type="button" id="wc-copy-script-btn" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium inline-flex items-center gap-1.5 transition shrink-0">
-            <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
-            <span>คัดลอกสคริปต์ Python กวาดแชท 8 ช่อง</span>
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="p-3.5 rounded-xl bg-blue-50/50 border border-blue-200 space-y-2.5">
-            <div class="text-xs font-bold text-blue-900 flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
-              <span>กลุ่มช่องฝั่งรัฐบาล (4 ช่อง)</span>
-            </div>
-            <div id="wc-channels-gov" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-          </div>
-          <div class="p-3.5 rounded-xl bg-orange-50/50 border border-orange-200 space-y-2.5">
-            <div class="text-xs font-bold text-orange-900 flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
-              <span>กลุ่มช่องฝั่งฝ่ายค้าน (4 ช่อง)</span>
-            </div>
-            <div id="wc-channels-opp" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Importer & Controls -->
-      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
-            <i data-lucide="upload-cloud" class="w-4 h-4 text-indigo-600"></i>
-            <span>นำเข้าข้อความ / JSON จาก YouTube Live เพื่อสร้าง Word Cloud</span>
-          </h3>
-          <div class="flex flex-wrap items-center gap-2">
-            <label class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-medium cursor-pointer inline-flex items-center gap-1.5 transition">
-              <i data-lucide="file-json" class="w-3.5 h-3.5"></i>
-              <span>อัปโหลดไฟล์ .json / .txt</span>
-              <input type="file" id="wc-file-input" accept=".json,.txt,.csv" class="hidden" />
-            </label>
-            <button type="button" id="wc-clear-btn" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium inline-flex items-center gap-1 transition">
-              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-              <span>ล้างข้อมูล</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">ช่องสื่อเริ่มต้น (กรณีวางข้อความล้วน)</label>
-            <select id="wc-default-channel" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
-              <optgroup label="ฝั่งรัฐบาล">
-                <option value="NBT">NBT</option>
-                <option value="TOP NEWS">TOP NEWS</option>
-                <option value="ไทยโพสต์">ไทยโพสต์</option>
-                <option value="แนวหน้าออนไลน์">แนวหน้าออนไลน์</option>
-              </optgroup>
-              <optgroup label="ฝั่งฝ่ายค้าน">
-                <option value="TPchannel">TPchannel</option>
-                <option value="Thairath News">Thairath News</option>
-                <option value="Nation Online">Nation Online</option>
-                <option value="PPTV HD 36">PPTV HD 36</option>
-              </optgroup>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">จำนวนคำสูงสุดต่อ Word Cloud</label>
-            <select id="wc-max-words" class="w-full px-3 py-2 text-xs rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-slate-900">
-              <option value="30">Top 30 คำเด่น</option>
-              <option value="50" selected>Top 50 คำเด่น</option>
-              <option value="80">Top 80 คำเด่น</option>
-            </select>
-          </div>
-        </div>
-
-        <textarea id="wc-raw-input" rows="4" class="w-full px-3 py-2.5 text-xs rounded-lg border border-slate-300 font-mono focus:outline-none focus:ring-2 focus:ring-slate-900" placeholder='วาง JSON Array เช่น [{"channel":"NBT","text":"..."},{"channel":"TPchannel","text":"..."}] หรือวางข้อความคอมเมนต์บรรทัดละ 1 ข้อความ'></textarea>
-
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <span class="text-[11px] text-slate-500">ระบบตัดคำภาษาไทยอัตโนมัติ (Intl.Segmenter) และกรองคำเชื่อม (Stopwords) เพื่อแสดงขนาดตัวอักษรตามความถี่ของคำ</span>
-          <button type="button" id="wc-generate-btn" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-            <span>สร้าง Word Cloud 2 ฝั่ง</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- KPI Stats -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
-          <div class="text-[11px] text-slate-500">คอมเมนต์ทั้งหมด</div>
-          <div id="wc-stat-total" class="text-xl font-bold text-slate-900 mt-0.5">0</div>
-        </div>
-        <div class="bg-blue-50 p-3.5 rounded-xl border border-blue-200 shadow-sm">
-          <div class="text-[11px] text-blue-700">คอมเมนต์ช่องฝั่งรัฐบาล</div>
-          <div id="wc-stat-gov" class="text-xl font-bold text-blue-900 mt-0.5">0</div>
-        </div>
-        <div class="bg-orange-50 p-3.5 rounded-xl border border-orange-200 shadow-sm">
-          <div class="text-[11px] text-orange-700">คอมเมนต์ช่องฝั่งฝ่ายค้าน</div>
-          <div id="wc-stat-opp" class="text-xl font-bold text-orange-900 mt-0.5">0</div>
-        </div>
-        <div class="bg-indigo-50 p-3.5 rounded-xl border border-indigo-200 shadow-sm">
-          <div class="text-[11px] text-indigo-700">คำศัพท์เด่นที่สกัดได้ (ไม่ซ้ำ)</div>
-          <div id="wc-stat-vocab" class="text-xl font-bold text-indigo-900 mt-0.5">0</div>
-        </div>
-      </div>
-
-      <!-- 2-Column Word Clouds -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Left: Gov Word Cloud -->
-        <div class="bg-white rounded-xl border border-blue-200 shadow-sm overflow-hidden flex flex-col">
-          <div class="px-4 py-3 bg-blue-50 border-b border-blue-200 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
-              <h3 class="text-sm font-bold text-blue-900">Word Cloud ฝั่งรัฐบาล (NBT / TOP NEWS / ไทยโพสต์ / แนวหน้า)</h3>
-            </div>
-            <span id="wc-gov-badge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">0 คำ</span>
-          </div>
-          <div id="wc-cloud-gov" class="p-6 min-h-[280px] flex flex-wrap items-center justify-center gap-x-3.5 gap-y-2.5 content-center bg-gradient-to-br from-white to-blue-50/30"></div>
-          <div class="px-4 py-3 border-t border-slate-100 bg-slate-50/70">
-            <div class="text-[11px] font-semibold text-slate-600 mb-1.5">Top 10 คำพบบ่อย (ฝั่งรัฐบาล)</div>
-            <div id="wc-top-gov" class="flex flex-wrap gap-1.5 text-[11px]"></div>
-          </div>
-        </div>
-
-        <!-- Right: Opp Word Cloud -->
-        <div class="bg-white rounded-xl border border-orange-200 shadow-sm overflow-hidden flex flex-col">
-          <div class="px-4 py-3 bg-orange-50 border-b border-orange-200 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
-              <h3 class="text-sm font-bold text-orange-900">Word Cloud ฝั่งฝ่ายค้าน (TPchannel / Thairath / Nation / PPTV)</h3>
-            </div>
-            <span id="wc-opp-badge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-orange-100 text-orange-800">0 คำ</span>
-          </div>
-          <div id="wc-cloud-opp" class="p-6 min-h-[280px] flex flex-wrap items-center justify-center gap-x-3.5 gap-y-2.5 content-center bg-gradient-to-br from-white to-orange-50/30"></div>
-          <div class="px-4 py-3 border-t border-slate-100 bg-slate-50/70">
-            <div class="text-[11px] font-semibold text-slate-600 mb-1.5">Top 10 คำพบบ่อย (ฝั่งฝ่ายค้าน)</div>
-            <div id="wc-top-opp" class="flex flex-wrap gap-1.5 text-[11px]"></div>
-          </div>
-        </div>
-      </div>
     </section>
     </main>
 
@@ -1149,6 +1058,88 @@
 
     const INITIAL_ISSUES = [
       {
+        id: 'ov-59',
+        topic: 'overview',
+        month: 'ธ.ค. 2569',
+        dateLabel: '8 ธ.ค. 2569 (14:50 น.)',
+        title: 'รองโฆษกฯ "ลลิดา" ควง พณ. แจงซักฟอกเศรษฐกิจ – "รักชนก" สวนกลับปมกำหนดเวลา – "ชลณัฏฐ์" เปิดปมงบ MotoGP 4 พันล้าน',
+        accuser: 'น.ส.รักชนก ศรีนอก / นายชลณัฏฐ์ (สส.พรรคประชาชน)',
+        evidence: 'รายงานการอภิปรายไม่ไว้วางใจวันที่ 2 (PPTV HD 36 & ไทยโพสต์ 8 ธ.ค. 69)',
+        allegation: 'น.ส.รักชนก ศรีนอก โต้กลับกรณีรัฐบาลติงฝ่ายค้านซักฟอกปากท้องช่วงดึกว่าฝ่ายรัฐบาลเป็นผู้กำหนดกรอบเวลาประชุม ด้าน สส.ชลณัฏฐ์ (ปชน.) อภิปรายกล่าวหานายอนุทินใช้งบ 4,000 ล้านบาทอุ้ม MotoGP ปี 2570–2574 โดยรัฐแบกรับภาระถึง 85%',
+        rebuttal: 'น.ส.ลลิดา เพริศวิวัฒนา รองโฆษกรัฐบาล นำผู้บริหารกระทรวงพาณิชย์แถลงชี้แจง 4 ประเด็นซักฟอกเศรษฐกิจ และติงการอภิปรายกลางดึก ขณะที่ สว.พิสิษฐ์ อภิวัฒนาพงศ์ กาง 5 ประเด็นโต้ฝ่ายค้านใช้เอกสารไร้คำรับรองพาดพิงวุฒิสภา',
+        status: 'กำลังชี้แจง/ตอบโต้ในสภา',
+        sources: [
+          { label: 'PPTV HD 36: เกาะติดอภิปรายวันที่ 2', url: 'https://www.pptvhd36.com/news/%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87/288351' },
+          { label: 'ไทยโพสต์: ข่าวอภิปราย 8 ธ.ค. 69', url: 'https://www.thaipost.net/politics-news/1124016/' }
+        ]
+      },
+      {
+        id: 't1-38',
+        topic: 'topic1',
+        month: 'ธ.ค. 2569',
+        dateLabel: '8 ธ.ค. 2569 (14:45 น.)',
+        title: '"ปกรณ์ นิลประพันธ์" แจงปม Duty Free ทอท. ยันเป็นเชิงพาณิชย์ไม่เข้าข่าย พ.ร.บ.ร่วมทุนฯ – ช่วยผู้ประกอบการช่วงโควิดทุกราย',
+        accuser: 'น.ส.ศิริกัญญา ตันสกุล (สส.บัญชีรายชื่อ พรรคประชาชน)',
+        evidence: 'คำชี้แจงรองนายกฯ ปกรณ์ ในสภาฯ (PPTV HD 36 & สำนักข่าวอิศรา 8 ธ.ค. 69)',
+        allegation: 'กล่าวหา 4 รัฐมนตรี (อนุทิน, ปกรณ์, เอกนิติ, พิพัฒน์) ทำงานรับส่งกันแก้สัญญาดิวตี้ฟรี ทอท. เอื้อกลุ่มคิงเพาเวอร์ ทำรัฐสูญรายได้ 80,000 ล้านบาท แล้วผลักภาระขึ้นค่า PSC ผู้โดยสารขาออกอีกคนละ 390 บาท',
+        rebuttal: 'นายปกรณ์ นิลประพันธ์ รองนายกรัฐมนตรี ชี้แจงว่าอนุกรรมการด้านกฎหมาย PPP มีมติว่า Duty Free เป็นกิจการเชิงพาณิชย์ไม่เข้าข่าย พ.ร.บ.ร่วมทุนฯ ปี 2562 และมติ ครม. ปี 2563 ช่วยเหลือผู้ประกอบการทุกรายช่วงโควิด-19 ไม่ได้เอื้อรายเดียว ยืนยันในฐานะบอร์ด ทอท. รักษาผลประโยชน์ชาติ',
+        status: 'รัฐบาลชี้แจงแล้วบางส่วน / ติดตามข้อมูลต่อ',
+        sources: [
+          { label: 'PPTV HD 36: ปกรณ์แจงปม Duty Free', url: 'https://www.pptvhd36.com/news/%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87/288351' },
+          { label: 'สำนักข่าวอิศรา: ศิริกัญญาซัด 4 รมต.', url: 'https://www.isranews.org/article/isranews-news/150665-4-8.html' }
+        ]
+      },
+      {
+        id: 't1-37',
+        topic: 'topic1',
+        month: 'ธ.ค. 2569',
+        dateLabel: '8 ธ.ค. 2569 (14:41 น.)',
+        title: '"ภคมน" ซักฟอก 5 รมต. ปมโกงสอบท้องถิ่น ซัดรายงานถึงมือนายกฯ 5 เดือนไม่คืบ – ล่าสุด ป.ป.ช. ฟันล็อตแรก 33 ราย',
+        accuser: 'น.ส.ภคมน หนุนอนันต์ (สส.บัญชีรายชื่อ พรรคประชาชน)',
+        evidence: 'รายงานคณะกรรมการตรวจสอบข้อเท็จจริง (5 ส.ค. 69) & รายงานข่าว ป.ป.ช. (8 ธ.ค. 69)',
+        allegation: 'ซักฟอกนายอนุทิน, นายทรงศักดิ์, นายพิพัฒน์, นายปกรณ์ และนายวรศิษฐ์ กรณีทุจริตสอบราชการท้องถิ่น ชี้จัดฉากตั้งภาคีป้องกันทุจริตแต่ไม่ตรวจ IP/เส้นเงินเชิงรุก และรายงานถึงนายกฯ ตั้งแต่ 5 ส.ค. 69 แต่ยังตัดตอนความผิดแค่ข้าราชการระดับรอง',
+        rebuttal: 'รายงานข่าวล่าสุด (14:41 น.) ระบุ ป.ป.ช. ฟันล็อตแรกผู้เกี่ยวข้องโกงสอบท้องถิ่นแล้ว 33 ราย (มีชื่อนายธีรุตม์ด้วย ยังไม่ปรากฏรายชื่อนักการเมือง) รอคำชี้แจงอย่างเป็นทางการจาก รมว.มหาดไทย และนายปกรณ์ในสภาฯ',
+        status: 'ป.ป.ช. ฟันล็อตแรก 33 ราย / รอ รมต. ชี้แจง',
+        sources: [
+          { label: 'กรุงเทพธุรกิจ: ภคมนซักฟอก 5 รมต.โกงสอบท้องถิ่น', url: 'https://www.bangkokbiznews.com/politics/1263988' },
+          { label: 'ไทยโพสต์: ป.ป.ช. ฟันล็อตแรก 33 ราย', url: 'https://www.thaipost.net/politics-news/1124016/' }
+        ]
+      },
+      {
+        id: 't1-36',
+        topic: 'topic1',
+        month: 'ธ.ค. 2569',
+        dateLabel: '8 ธ.ค. 2569 (15:02 น.)',
+        title: 'สส.หนึ่ง ขัตติยะนนท์ ซักฟอกปม "แรนโช ชาญวีร์-สนามบินขนงพระ" ทับที่ ส.ป.ก. 330 ไร่ – ถนนสาธารณะนิคมฯ ลำตะคอง',
+        accuser: 'นายหนึ่ง ขัตติยะนนท์ (สส.นครราชสีมา พรรคประชาชน)',
+        evidence: 'แผนที่ GISTDA ยุค คสช., โฉนด 30694/41432/35451/35572, หนังสือ อบต.ขนงพระ 7 พ.ค. 68',
+        allegation: 'กล่าวหานายอนุทินและครอบครัวถือครองที่ดิน ต.ขนงพระ อ.ปากช่อง ราว 700 ไร่ ทับเขต ส.ป.ก. 330 ไร่ และสร้างสนามกอล์ฟ/รันเวย์สนามบินขนงพระทับถนนสาธารณะของนิคมสร้างตนเองลำตะคอง พร้อมตั้งข้อสังเกตการแต่งตั้ง พล.อ.ท.นิพนธ์ โพธิ์เจริญ นั่งบอร์ด กพท. (7 ส.ค. 69)',
+        rebuttal: 'นายสิริพงศ์ อังคสกุลเกียรติ รมช.คมนาคม ชี้แจงก่อนหน้านี้ว่านายอนุทินขออนุญาตปรับปรุงถนนต่อ อบต.ขนงพระ ปี 2559 เป็นทางสาธารณะใช้ร่วมกัน (แต่นายหนึ่งยกหนังสือ อบต. 7 พ.ค. 68 แย้งว่าถนนอยู่ในความดูแลนิคมฯ ลำตะคอง) รอคำชี้แจงจากนายกฯ และ กพท.',
+        status: 'รอคำชี้แจงจากนายกฯ และ กพท.',
+        sources: [
+          { label: 'ไทยโพสต์: แฉปมสนามบินขนงพระ-ส.ป.ก.', url: 'https://www.thaipost.net/politics-news/1124016/' },
+          { label: 'ผู้จัดการออนไลน์: สส.หนึ่งซักฟอกรันเวย์ขนงพระ', url: 'https://mgronline.com/politics/detail/9690000116168' },
+          { label: 'ไทยรัฐ: ปมโฉนดทับที่ ส.ป.ก. 330 ไร่', url: 'https://www.thairath.co.th/news/politic/2976995' },
+          { label: 'สำนักข่าวอิศรา: ชำแหละแรนโชชาญวีร์', url: 'https://www.isranews.org/article/isranews-news/150668-politics-672.html' }
+        ]
+      },
+      {
+        id: 'ov-58',
+        topic: 'overview',
+        month: 'ธ.ค. 2569',
+        dateLabel: '8 ธ.ค. 2569 (13:19 น.)',
+        title: '"ธนกร" สวน "ณัฐพงษ์" ปมนายกฯ ออกจากห้องประชุมหลังชี้แจง – ท้างัดหลักฐานทุจริต ชี้ซักฟอกวันแรกหยิบเรื่องในศาลมาพูดซ้ำ',
+        accuser: 'นายณัฐพงษ์ เรืองปัญญาวุฒิ (ผู้นำฝ่ายค้าน) / สัมภาษณ์นายธนกร วังบุญคงชนะ',
+        evidence: 'บทสัมภาษณ์นายธนกร วังบุญคงชนะ สส.บัญชีรายชื่อ พรรคภูมิใจไทย (ไทยรัฐออนไลน์ 8 ธ.ค. 69)',
+        allegation: 'นายณัฐพงษ์ เรืองปัญญาวุฒิ วิจารณ์นายกรัฐมนตรีว่าลุกขึ้นชี้แจงพาดพิงสมาชิกในห้องประชุมสภาฯ แล้วไม่กล้าเผชิญหน้า ลุกหนีออกจากห้องประชุมไป',
+        rebuttal: 'นายธนกร วังบุญคงชนะ (สส.บัญชีรายชื่อ พรรคภูมิใจไทย) โต้กลับว่านายกฯ เลือกลุกชี้แจงเฉพาะประเด็นที่เกรงว่าประชาชนจะเข้าใจผิดแล้วไปสั่งการนโยบายต่อ พร้อมวิจารณ์การซักฟอกวันแรกว่านำเรื่องเก่าที่อยู่ในชั้นศาล (ฮั้ว สว., เขากระโดง) มาพูดซ้ำแทนที่จะตรวจสอบโครงการรัฐบาล (ไทยช่วยไทยพลัส, โซลาภาคประชาชน) และท้าฝ่ายค้านแสดงหลักฐานการปล่อยบริวารทุจริต',
+        status: 'ตอบโต้ท่าทีในสภาฯ',
+        statusType: 'rebutted',
+        sources: [
+          { name: 'ไทยรัฐออนไลน์ (8 ธ.ค. 69)', url: 'https://www.thairath.co.th/news/politic/2976982' }
+        ]
+      },
+      {
         id: 'ov-57',
         topic: 'overview',
         month: 'ธ.ค. 2569',
@@ -1192,11 +1183,12 @@
         title: '"สส.ปาล์ม เอกศักดิ์" ซักฟอกปม "อนุทิน" ย้ายทะเบียนบ้านเลขที่ 30/2 โฉนด 8564 เขากระโดง – สส.ภูมิใจไทยประท้วงวุ่นอ้างซ้ำซาก/ก้าวล่วงศาล',
         accuser: 'นายเอกศักดิ์ หอมชื่น (สส.ปาล์ม / สส.ปทุมธานี เขต 3 พรรคประชาชน)',
         evidence: 'คำอภิปรายคนที่ 2 วันที่สอง (8 ธ.ค. 69), ข้อมูลทะเบียนบ้านเลขที่ 30/2 บนโฉนดที่ดินเลขที่ 8564 และมติ ป.ป.ช./การฟ้องขับไล่ของ รฟท.',
-        allegation: 'วิพากษ์วิจารณ์กรณีนายอนุทิน ชาญวีรกูล ย้ายทะเบียนบ้านไปยังบ้านเลขที่ 30/2 บนโฉนดที่ดินเลขที่ 8564 บริเวณเขากระโดง โดยตั้งข้อสังเกตถึงความเหมาะสมและวุฒิภาวะทางการเมือง เนื่องจากหน่วยงานของรัฐอยู่ระหว่างดำเนินคดีฟ้องขับไล่ผู้ครอบครองที่ดินเขากระโดง พร้อมแสดงความกังวลว่าการใช้อำนาจและบารมีทางการเมืองอาจส่งผลกระทบต่อการบังคับใช้กฎหมายและการดำเนินงานของหน่วยงานรัฐ',
+        allegation: 'วิพากษ์วิจารณ์กรณีนายอนุทิน ชาญวีรกูล ย้ายทะเบียนบ้านไปยังบ้านเลขที่ 30/2 หมู่ 4 ต.อิสาณ อ.เมืองบุรีรัมย์ (บนโฉนดเลขที่ 8564 พื้นที่ 37 ไร่ ของนายเนวิน-นางกรุณา ชิดชอบ ซึ่ง ป.ป.ช. มีมติตั้งแต่ปี 2554 ว่าออกมิชอบทับที่ดิน รฟท. และ รฟท. ยื่นฟ้องขับไล่-เพิกถอนโฉนดเมื่อ 10 ต.ค. 2568) โดยตั้งคำถามว่าเมื่อนายอนุทินคุมกระทรวงมหาดไทยและกรมที่ดินโดยตรง ข้าราชการจะกล้าเพิกถอนโฉนดบ้านที่มีชื่อนายกฯ หรือไม่ พร้อมจี้ให้เลือกระหว่างย้ายทะเบียนบ้านออกหรือลาออก',
         rebuttal: 'ระหว่างการอภิปราย สส.พรรคภูมิใจไทยประท้วงต่อเนื่อง โดยนายสนอง อักษรณรงค์ (สส.บุรีรัมย์) และนายพิชญุตม์ พอจิต (สส.อุตรดิตถ์) แย้งว่าเนื้อหาซ้ำซากกับวันแรก แต่นายโสภณ ซารัมย์ ประธานสภาฯ วินิจฉัยให้เดินหน้าต่อได้เพราะเป็นผู้อภิปรายคนละคน ขณะที่นายศุภชัย ใจสมุทร และ น.ส.สุดารัตน์ พิทักษ์พรพัลลพ ประท้วงว่าการพาดพิง "ขบวนการฮุบที่ดินของหลวง" กระทบบุคคลภายนอกในพื้นที่ 995 แปลงและคดีอยู่ในชั้นศาล ประธานสภาฯ จึงกำชับให้อภิปรายเฉพาะรัฐมนตรีและไม่พาดพิงบุคคลภายนอก ทั้งนี้ยังรอคำชี้แจงโดยตรงจากนายอนุทินในเนื้อหาส่วนนี้',
         status: 'ประท้วงกลางสภาฯ / รอนายกฯ ชี้แจง',
         statusType: 'pending',
         sources: [
+          { name: 'ผู้จัดการออนไลน์ (8 ธ.ค. 69)', url: 'https://mgronline.com/politics/detail/9690000116151' },
           { name: 'Amarin TV (8 ธ.ค. 69)', url: 'https://www.amarintv.com/news/politic/564668' },
           { name: 'Thai PBS (ปมโฉนด 8564)', url: 'https://www.thaipbs.or.th/news/content/357060' }
         ]
@@ -4620,7 +4612,90 @@
           const id = btn.dataset.deleteId;
           issues = issues.filter(i => i.id !== id);
           saveIssues();
-          renderDashboard();
+
+
+    // =========================================================
+    // AUTO-SYNC YOUTUBE_SUMMARY FROM GOOGLE SHEETS
+    // =========================================================
+    const YT_GSHEET_ID = '1xIejez1-nxzVIACQodoANOs9joNXus-tTXkH6D6BNHY';
+    const YT_GSHEET_TAB = 'YouTube_Summary';
+
+    function parseSimpleCsvRow(line) {
+      const cells = [];
+      let cur = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+          else { inQuotes = !inQuotes; }
+        } else if (ch === ',' && !inQuotes) {
+          cells.push(cur.trim());
+          cur = '';
+        } else {
+          cur += ch;
+        }
+      }
+      cells.push(cur.trim());
+      return cells;
+    }
+
+    async function fetchYouTubeSummaryFromSheet() {
+      const statusEl = document.getElementById('yt-gsheet-status');
+      if (statusEl) {
+        statusEl.textContent = 'กำลังดึงข้อมูล...';
+        statusEl.className = 'px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-medium';
+      }
+      const csvUrl = `https://docs.google.com/spreadsheets/d/${YT_GSHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(YT_GSHEET_TAB)}&_=${Date.now()}`;
+      try {
+        const res = await fetch(csvUrl, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const csvText = await res.text();
+        if (csvText.trim().startsWith('<!DOCTYPE') || csvText.trim().startsWith('<html')) {
+          throw new Error('Sheet ยังไม่ได้เปิดสิทธิ์ดูสาธารณะ (Viewer)');
+        }
+        const lines = csvText.split(/\r?\n/).filter(l => l.trim());
+        if (lines.length < 2) throw new Error('ยังไม่มีแถวสรุปในแท็บ YouTube_Summary');
+        const cols = parseSimpleCsvRow(lines[1]);
+        // Expected headers: [0]อัปเดตล่าสุด, [1]จำนวนทั้งหมด, [2]สนับสนุนรัฐบาล(เชิงบวก), [3]%เชิงบวก, [4]วิจารณ์รัฐบาล(เชิงลบ), [5]%เชิงลบ, [6]เป็นกลาง, [7]%เป็นกลาง
+        const updated = cols[0] || '-';
+        const total = cols[1] || '0';
+        const pos = cols[2] || '0';
+        const posPct = cols[3] || '0%';
+        const neg = cols[4] || '0';
+        const negPct = cols[5] || '0%';
+        const neu = cols[6] || '0';
+        const neuPct = cols[7] || '0%';
+
+        document.getElementById('yt-sum-total').textContent = Number(total).toLocaleString('th-TH');
+        document.getElementById('yt-sum-pos').textContent = Number(pos).toLocaleString('th-TH');
+        document.getElementById('yt-sum-pos-pct').textContent = `(${posPct})`;
+        document.getElementById('yt-sum-neg').textContent = Number(neg).toLocaleString('th-TH');
+        document.getElementById('yt-sum-neg-pct').textContent = `(${negPct})`;
+        document.getElementById('yt-sum-neu').textContent = Number(neu).toLocaleString('th-TH');
+        document.getElementById('yt-sum-neu-pct').textContent = `(${neuPct})`;
+
+        document.getElementById('yt-sum-bar-pos').style.width = posPct;
+        document.getElementById('yt-sum-bar-neu').style.width = neuPct;
+        document.getElementById('yt-sum-bar-neg').style.width = negPct;
+        document.getElementById('yt-sum-updated').textContent = `อัปเดตล่าสุดจาก Colab: ${updated}`;
+
+        if (statusEl) {
+          statusEl.textContent = 'ซิงก์อัตโนมัติสำเร็จ';
+          statusEl.className = 'px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold';
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = 'รอข้อมูล / ตรวจสอบสิทธิ์แชร์ Sheet';
+          statusEl.className = 'px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-medium';
+        }
+        document.getElementById('yt-sum-updated').textContent = `สถานะ: ${err.message} (รันสคริปต์ Colab และเปิดแชร์แบบ Viewer แล้วกดรีเฟรช)`;
+      }
+    }
+
+      renderDashboard();
+      fetchYouTubeSummaryFromSheet();
+      document.getElementById('btn-refresh-yt-sheet')?.addEventListener('click', fetchYouTubeSummaryFromSheet);
           renderIssues();
           showToast('ลบรายการเรียบร้อยแล้ว');
         });
@@ -5387,278 +5462,8 @@
         showToast('รีเซ็ตข้อมูลกลับเป็นฐานล่าสุด (4 ธ.ค. 2569) แล้ว');
       });
 
-    const WC_CHANNELS = {
-      gov: [
-        { name: 'NBT', url: 'https://www.youtube.com/watch?v=mhhClNr1W8c', note: 'เอ็นบีที / กรมประชาสัมพันธ์' },
-        { name: 'TOP NEWS', url: 'https://www.youtube.com/@TOPNEWSLIVE77/streams', note: 'TOP NEWS LIVE' },
-        { name: 'ไทยโพสต์', url: 'https://www.youtube.com/@thaipost/streams', note: 'ThaiPost YouTube' },
-        { name: 'แนวหน้าออนไลน์', url: 'https://www.youtube.com/@NaewnaOnline/streams', note: 'NaewnaOnline' }
-      ],
-      opp: [
-        { name: 'TPchannel', url: 'https://www.youtube.com/watch?v=qpAocZxOuBA', note: 'ทีวีรัฐสภา' },
-        { name: 'Thairath News', url: 'https://www.youtube.com/watch?v=6aDAUmWYdUI', note: 'ไทยรัฐออนไลน์' },
-        { name: 'Nation Online', url: 'https://www.youtube.com/watch?v=g0OfoejKKf0', note: 'เนชั่นทีวี 22' },
-        { name: 'PPTV HD 36', url: 'https://www.youtube.com/watch?v=JukO-V7gTNc', note: 'พีพีทีวี เอชดี 36' }
-      ]
-    };
-    const WC_STORAGE_KEY = 'censure_2569_yt_wordcloud_v1';
-    const THAI_STOPWORDS = new Set([
-      'ที่', 'และ', 'ของ', 'ใน', 'จะ', 'เป็น', 'ได้', 'มี', 'ไม่', 'ว่า', 'กับ', 'ให้', 'ก็', 'ๆ',
-      'ไป', 'มา', 'อยู่', 'แล้ว', 'แต่', 'หรือ', 'นี้', 'นั้น', 'เลย', 'มาก', 'ๆ', 'ค่ะ', 'ครับ',
-      'นะ', 'คะ', 'จ้า', 'ๆ', 'ๆ', 'ๆ', 'ๆ', 'คือ', 'อัน', 'คน', 'ตัว', 'การ', 'ความ', 'เรื่อง',
-      'ทำ', 'พูด', 'ดู', 'ฟัง', 'เอา', 'ถึง', 'จาก', 'ต่อ', 'เพื่อ', 'ด้วย', 'เพราะ', 'ถ้า', 'เมื่อ',
-      'ยัง', 'อีก', 'ต้อง', 'ควร', 'อาจ', 'แบบ', 'อะไร', 'ใคร', 'ไหน', 'ยังไง', 'ทำไม', 'เท่า',
-      'มัน', 'เขา', 'เรา', 'ฉัน', 'ผม', 'คุณ', 'ท่าน', 'พวก', 'กัน', 'เอง', 'ทั้ง', 'ทุก', 'บาง',
-      'แค่', 'เพียง', 'ยิ่ง', 'ขึ้น', 'ลง', 'ออก', 'เข้า', 'ไว้', 'เสีย', 'จบ', 'รอ', 'ดี', 'จริง',
-      '555', '5555', '55555', 'the', 'and', 'for', 'you', 'this', 'that'
-    ]);
-
-    function loadWcComments() {
-      try {
-        const raw = localStorage.getItem(WC_STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch (e) { return []; }
-    }
-
-    function saveWcComments(items) {
-      try { localStorage.setItem(WC_STORAGE_KEY, JSON.stringify(items)); } catch (e) {}
-    }
-
-    function resolveWcSide(channelName, explicitSide) {
-      if (explicitSide === 'gov' || explicitSide === 'opp') return explicitSide;
-      const ch = (channelName || '').toLowerCase();
-      if (ch.includes('nbt') || ch.includes('top news') || ch.includes('topnews') || ch.includes('ไทยโพสต์') || ch.includes('thaipost') || ch.includes('แนวหน้า') || ch.includes('naewna')) {
-        return 'gov';
-      }
-      return 'opp';
-    }
-
-    function tokenizeThaiWords(text) {
-      const cleaned = (text || '').replace(/https?:\/\/\S+/g, ' ').replace(/[@#]\S+/g, ' ');
-      let tokens = [];
-      if (typeof Intl !== 'undefined' && Intl.Segmenter) {
-        const segmenter = new Intl.Segmenter('th', { granularity: 'word' });
-        for (const seg of segmenter.segment(cleaned)) {
-          if (seg.isWordLike) tokens.push(seg.segment.trim());
-        }
-      } else {
-        tokens = cleaned.split(/[\s,.;:!?()\[\]"'\/\\]+/);
-      }
-      return tokens
-        .map(w => w.toLowerCase())
-        .filter(w => w.length >= 2 && !/^\d+$/.test(w) && !THAI_STOPWORDS.has(w));
-    }
-
-    function computeWordFreqs(items, maxWords) {
-      const counts = {};
-      items.forEach(item => {
-        tokenizeThaiWords(item.text).forEach(w => {
-          counts[w] = (counts[w] || 0) + 1;
-        });
-      });
-      return Object.entries(counts)
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, maxWords);
-    }
-
-    function parseWcInput(raw, defaultChannel) {
-      const trimmed = (raw || '').trim();
-      if (!trimmed) return [];
-      if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
-        try {
-          const parsed = JSON.parse(trimmed);
-          const arr = Array.isArray(parsed) ? parsed : (parsed.comments || parsed.items || [parsed]);
-          return arr.map(item => {
-            const ch = item.channel || item.source || defaultChannel;
-            return {
-              channel: ch,
-              side: resolveWcSide(ch, item.side),
-              text: item.text || item.message || item.comment || ''
-            };
-          }).filter(x => x.text);
-        } catch (e) {}
-      }
-      return trimmed.split(/\r?\n/).map(line => line.trim()).filter(Boolean).map(line => {
-        if (line.includes('|')) {
-          const parts = line.split('|');
-          const ch = parts[0].trim() || defaultChannel;
-          return { channel: ch, side: resolveWcSide(ch), text: parts.slice(1).join('|').trim() };
-        }
-        return { channel: defaultChannel, side: resolveWcSide(defaultChannel), text: line };
-      });
-    }
-
-    function renderWcChannels() {
-      const renderBox = (list, hoverBorder) => list.map(ch => `
-        <a href="${ch.url}" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between p-2.5 rounded-lg bg-white border border-slate-200 ${hoverBorder} transition">
-          <div class="min-w-0">
-            <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(ch.name)}</div>
-            <div class="text-[10px] text-slate-500 truncate">${escapeHtml(ch.note)}</div>
-          </div>
-          <span class="ml-2 shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-semibold">
-            <span>Live</span>
-            <i data-lucide="external-link" class="w-2.5 h-2.5"></i>
-          </span>
-        </a>
-      `).join('');
-      const govEl = document.getElementById('wc-channels-gov');
-      const oppEl = document.getElementById('wc-channels-opp');
-      if (govEl) govEl.innerHTML = renderBox(WC_CHANNELS.gov, 'hover:border-blue-400');
-      if (oppEl) oppEl.innerHTML = renderBox(WC_CHANNELS.opp, 'hover:border-orange-400');
-    }
-
-    function renderWordCloudBox(containerId, topId, badgeId, freqs, palette) {
-      const container = document.getElementById(containerId);
-      const topBox = document.getElementById(topId);
-      const badge = document.getElementById(badgeId);
-      if (!container || !topBox || !badge) return;
-
-      badge.textContent = `${freqs.length} คำ`;
-      if (!freqs.length) {
-        container.innerHTML = '<div class="text-xs text-slate-400 text-center py-8">ยังไม่มีข้อมูลคอมเมนต์ — นำเข้าข้อความหรือ JSON ด้านบนเพื่อสร้าง Word Cloud</div>';
-        topBox.innerHTML = '<span class="text-slate-400">-</span>';
-        return;
-      }
-
-      const maxFreq = freqs[0][1];
-      const minFreq = freqs[freqs.length - 1][1];
-      const span = Math.max(1, maxFreq - minFreq);
-
-      // Deterministic visual shuffle so largest words sit near center/spread nicely
-      const ordered = [...freqs].sort((a, b) => ((a[0].charCodeAt(0) * 7 + a[1]) % 13) - ((b[0].charCodeAt(0) * 7 + b[1]) % 13));
-
-      container.innerHTML = ordered.map(([word, count]) => {
-        const ratio = (count - minFreq) / span;
-        const size = Math.round(13 + ratio * 28);
-        const color = palette[Math.min(palette.length - 1, Math.floor(ratio * palette.length))];
-        const weight = ratio > 0.55 ? 'font-bold' : (ratio > 0.25 ? 'font-semibold' : 'font-medium');
-        return `<span title="${escapeHtml(word)}: ${count} ครั้ง" class="${weight} inline-block leading-tight transition-transform hover:scale-110 cursor-default select-none" style="font-size:${size}px; color:${color};">${escapeHtml(word)}</span>`;
-      }).join('');
-
-      topBox.innerHTML = freqs.slice(0, 10).map(([w, c], idx) => `
-        <span class="px-2 py-0.5 rounded-full bg-white border border-slate-200 text-slate-700 font-medium">${idx + 1}. ${escapeHtml(w)} <span class="text-slate-400">(${c})</span></span>
-      `).join('');
-    }
-
-    function renderYtWordCloud() {
-      renderWcChannels();
-      const items = loadWcComments();
-      const maxWords = parseInt(document.getElementById('wc-max-words')?.value || '50', 10);
-      const govItems = items.filter(x => x.side === 'gov');
-      const oppItems = items.filter(x => x.side === 'opp');
-
-      const govFreqs = computeWordFreqs(govItems, maxWords);
-      const oppFreqs = computeWordFreqs(oppItems, maxWords);
-      const allVocab = new Set([...govFreqs.map(x => x[0]), ...oppFreqs.map(x => x[0])]);
-
-      document.getElementById('wc-stat-total').textContent = items.length.toLocaleString('th-TH');
-      document.getElementById('wc-stat-gov').textContent = govItems.length.toLocaleString('th-TH');
-      document.getElementById('wc-stat-opp').textContent = oppItems.length.toLocaleString('th-TH');
-      document.getElementById('wc-stat-vocab').textContent = allVocab.size.toLocaleString('th-TH');
-
-      renderWordCloudBox('wc-cloud-gov', 'wc-top-gov', 'wc-gov-badge', govFreqs, ['#64748b', '#3b82f6', '#2563eb', '#1d4ed8', '#1e3a8a']);
-      renderWordCloudBox('wc-cloud-opp', 'wc-top-opp', 'wc-opp-badge', oppFreqs, ['#64748b', '#f97316', '#ea580c', '#dc2626', '#9a3412']);
-
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function initYtWordCloudEvents() {
-      const genBtn = document.getElementById('wc-generate-btn');
-      const clearBtn = document.getElementById('wc-clear-btn');
-      const fileInput = document.getElementById('wc-file-input');
-      const maxWordsSelect = document.getElementById('wc-max-words');
-      const copyBtn = document.getElementById('wc-copy-script-btn');
-
-      if (genBtn) {
-        genBtn.addEventListener('click', () => {
-          const raw = document.getElementById('wc-raw-input').value;
-          const defCh = document.getElementById('wc-default-channel').value;
-          const parsed = parseWcInput(raw, defCh);
-          if (!parsed.length) {
-            showToast('กรุณาวางข้อความหรือ JSON ก่อนสร้าง Word Cloud');
-            return;
-          }
-          saveWcComments([...parsed, ...loadWcComments()]);
-          document.getElementById('wc-raw-input').value = '';
-          renderYtWordCloud();
-          showToast(`นำเข้า ${parsed.length} ข้อความและอัปเดต Word Cloud แล้ว`);
-        });
-      }
-
-      if (fileInput) {
-        fileInput.addEventListener('change', (e) => {
-          const file = e.target.files?.[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = (ev) => {
-            const defCh = document.getElementById('wc-default-channel').value;
-            const parsed = parseWcInput(ev.target.result, defCh);
-            if (parsed.length) {
-              saveWcComments([...parsed, ...loadWcComments()]);
-              renderYtWordCloud();
-              showToast(`อัปโหลดไฟล์สำเร็จ (${parsed.length} ข้อความ)`);
-            } else {
-              showToast('ไม่พบข้อความที่อ่านได้ในไฟล์');
-            }
-          };
-          reader.readAsText(file, 'utf-8');
-          fileInput.value = '';
-        });
-      }
-
-      if (clearBtn) {
-        clearBtn.addEventListener('click', () => {
-          saveWcComments([]);
-          renderYtWordCloud();
-          showToast('ล้างข้อมูล Word Cloud แล้ว');
-        });
-      }
-
-      if (maxWordsSelect) maxWordsSelect.addEventListener('change', renderYtWordCloud);
-
-      if (copyBtn) {
-        copyBtn.addEventListener('click', () => {
-          const pyScript = [
-            'import json, pytchat',
-            '# ระบุ Video ID ของไลฟ์สดแต่ละช่องที่กำลังออกอากาศ',
-            'STREAMS = {',
-            '    "gov": {',
-            '        "NBT": "mhhClNr1W8c",',
-            '        "TOP NEWS": "PUT_VIDEO_ID_HERE",',
-            '        "ไทยโพสต์": "PUT_VIDEO_ID_HERE",',
-            '        "แนวหน้าออนไลน์": "PUT_VIDEO_ID_HERE",',
-            '    },',
-            '    "opp": {',
-            '        "TPchannel": "qpAocZxOuBA",',
-            '        "Thairath News": "6aDAUmWYdUI",',
-            '        "Nation Online": "g0OfoejKKf0",',
-            '        "PPTV HD 36": "JukO-V7gTNc",',
-            '    }',
-            '}',
-            'out = []',
-            'for side, channels in STREAMS.items():',
-            '    for ch, vid in channels.items():',
-            '        if vid == "PUT_VIDEO_ID_HERE": continue',
-            '        chat = pytchat.create(video_id=vid)',
-            '        for c in chat.get().sync_items():',
-            '            out.append({"side": side, "channel": ch, "text": c.message})',
-            'with open("yt_wordcloud_data.json", "w", encoding="utf-8") as f:',
-            '    json.dump(out, f, ensure_ascii=False, indent=2)'
-          ].join('\n');
-          navigator.clipboard?.writeText(pyScript).then(() => {
-            showToast('คัดลอกสคริปต์ Python กวาดแชท 8 ช่องลงคลิปบอร์ดแล้ว');
-          }).catch(() => {
-            document.getElementById('wc-raw-input').value = pyScript;
-            showToast('วางสคริปต์ Python ลงในช่องข้อความด้านล่างให้แล้ว');
-          });
-        });
-      }
-    }
-
       renderDashboard();
       renderIssues();
-      renderYtWordCloud();
-      initYtWordCloudEvents();
       renderMinisters();
       renderMinisterIssues();
       handleDeepLinkFromUrl();
